@@ -1,55 +1,203 @@
+/* =====================================================================
+   BASE GLOBAL · Unidad de Protección de Derechos Vulnerados
+   - Tokens de diseño (paleta guinda / dorado, tomada del sitio DIF).
+   - Reinicio ligero y consistente entre navegadores.
+   - Sin CSS anidado nativo ni propiedades sin respaldo, para que funcione
+     igual en Chrome, Edge, Firefox, Safari (iOS/macOS) y Android WebView.
+   ===================================================================== */
 
 :root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #333333;
-  background: #f4f1f2;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Paleta */
+  --guinda: #691c32;
+  --guinda-oscuro: #4d1324;
+  --guinda-suave: #f4e9ed;
+  --dorado: #bc955c;          /* decorativo (bordes, foco) */
+  --dorado-texto: #8a6232;    /* texto dorado con contraste AA sobre claro */
+  --fondo: #f4f1f2;
+  --superficie: #ffffff;
+  --texto: #333333;
+  --texto-suave: #5f5a5d;
+  --borde: #e8e0e3;
+  --borde-campo: #8f8589;     /* contraste >= 3:1 para controles (WCAG 1.4.11) */
+  --exito-fondo: #eaf6ed;
+  --exito-texto: #216738;
+  --error-fondo: #fff0f0;
+  --error-texto: #a00000;
+
+  /* Tipografía: Montserrat si carga; si no, fuentes del sistema */
+  --fuente: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  /* Medidas */
+  --radio: 10px;
+  --radio-campo: 6px;
+  --sombra: 0 3px 12px rgba(0, 0, 0, 0.06);
+  --alto-toque: 44px;         /* objetivo táctil mínimo recomendado */
+
+  /* La app es solo clara: evita que el navegador pinte controles oscuros */
+  color-scheme: light;
 }
 
-* {
+/* Reinicio */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
-  min-width: 320px;
-  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  min-width: 320px;
   min-height: 100vh;
+  font-family: var(--fuente);
+  font-size: 16px;               /* base legible; evita zoom automático en iOS */
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
 }
 
 #root {
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;            /* respaldo: 100vh arriba para navegadores sin dvh */
+  display: flex;
+  flex-direction: column;
 }
 
+/* Tipografía base (cada componente puede especializarla) */
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  line-height: 1.25;
+  color: var(--guinda);
+}
+
+p {
+  margin-top: 0;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Controles de formulario: heredan fuente y se ven igual en todos los motores */
 button,
 input,
 select,
 textarea {
   font: inherit;
+  color: inherit;
+  margin: 0;
 }
 
 button {
-  cursor: pointer;
+  touch-action: manipulation;    /* quita el retardo de doble toque en móviles */
 }
 
-button:disabled {
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
   cursor: not-allowed;
 }
 
-img,
-svg {
-  max-width: 100%;
+/* Foco visible y coherente para teclado */
+:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 3px;
 }
 
-:focus-visible {
-  outline: 3px solid #956d3d;
-  outline-offset: 2px;
+/* Enlace de salto para lectores de pantalla / teclado (si se agrega en el HTML) */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+::selection {
+  background: rgba(188, 149, 92, 0.35);
+  color: var(--guinda-oscuro);
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Modo de alto contraste de Windows: conserva bordes y foco */
+@media (forced-colors: active) {
+  .boton-principal,
+  .boton-registrar,
+  .boton-secundario,
+  .boton-limpiar,
+  .boton-editar-usuario {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* Impresión: solo el contenido */
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .encabezado,
+  .barra-lateral,
+  .pie-pagina button,
+  .acciones-formulario,
+  .acciones-tabla {
+    display: none !important;
+  }
+
+  .contenido-principal {
+    padding: 0 !important;
+  }
+
+  .tabla-contenedor,
+  .contenedor-tabla-usuarios {
+    overflow: visible !important;
+    border: 0 !important;
+  }
+
+  .tabla-contenedor table,
+  .tabla-usuarios {
+    min-width: 0 !important;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
 }
