@@ -21,7 +21,7 @@ def listar_expedientes():
                 e.id_responsable,
                 u.username AS responsable
             FROM expedientes AS e
-            LEFT JOIN usuarios AS u
+            LEFT JOIN Usuarios AS u
                 ON u.id_user = e.id_responsable
             ORDER BY e.fecha_apertura DESC,
                      e.id_expediente DESC
@@ -53,7 +53,7 @@ def obtener_expediente(id_expediente):
                 e.id_responsable,
                 u.username AS responsable
             FROM expedientes AS e
-            LEFT JOIN usuarios AS u
+            LEFT JOIN Usuarios AS u
                 ON u.id_user = e.id_responsable
             WHERE e.id_expediente = %s
             LIMIT 1

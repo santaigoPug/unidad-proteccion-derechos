@@ -14,7 +14,7 @@ def restablecer_password():
         password_hash = generate_password_hash("tres rosasss")
 
         consulta = """
-            UPDATE Usuarios
+            UPDATE usuarios
             SET password = %s, estado = TRUE
             WHERE username = %s
         """

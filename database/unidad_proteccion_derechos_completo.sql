@@ -10,11 +10,11 @@
 -- No incluye datos de demostración (INSERT).
 -- =============================================================================
 
-CREATE DATABASE IF NOT EXISTS unidad_proteccion_derechos
+CREATE DATABASE IF NOT EXISTS railway
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE unidad_proteccion_derechos;
+USE railway;
 
 -- 1. Roles
 CREATE TABLE IF NOT EXISTS roles (
