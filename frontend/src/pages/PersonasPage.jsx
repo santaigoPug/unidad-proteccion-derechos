@@ -272,34 +272,62 @@ function PersonasPage({ usuario, onCerrarSesion }) {
                 />
               </div>
 
-              <div className="campo-formulario">
-                <label htmlFor="curp">CURP</label>
-                <input
-                  id="curp"
-                  name="curp"
-                  value={formulario.curp}
-                  onChange={cambiarCampo}
-                  maxLength={18}
-                  minLength={18}
-                  pattern="[A-Za-z0-9]{18}"
-                  title="Ingresa una CURP de 18 caracteres alfanuméricos."
-                  autoCapitalize="characters"
-                  required
-                />
-              </div>
+              
+<div className="campo-formulario">
+  <label htmlFor="curp">CURP</label>
+  <input
+    id="curp"
+    name="curp"
+    type="text"
+    value={formulario.curp}
+    onChange={(e) => {
+      const valor = e.target.value
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, "")
+        .slice(0, 18);
 
-              <div className="campo-formulario">
-                <label htmlFor="telefono">Teléfono</label>
-                <input
-                  id="telefono"
-                  name="telefono"
-                  type="tel"
-                  value={formulario.telefono}
-                  onChange={cambiarCampo}
-                  maxLength={30}
-                  required
-                />
-              </div>
+      cambiarCampo({
+        target: {
+          name: "curp",
+          value: valor,
+        },
+      });
+    }}
+    maxLength={18}
+    minLength={18}
+    pattern="[A-Z]{4}[0-9]{6}[A-Z]{6}[A-Z0-9][0-9]"
+    title="El CURP debe contener 4 letras, 6 números, 6 letras, 1 letra o número y 1 número."
+    autoComplete="off"
+    required
+  />
+</div>
+
+
+<div className="campo-formulario">
+  <label htmlFor="telefono">Teléfono</label>
+  <input
+    id="telefono"
+    name="telefono"
+    type="tel"
+    value={formulario.telefono}
+    onChange={(e) => {
+      const valor = e.target.value.replace(/\D/g, "").slice(0, 10);
+      cambiarCampo({
+        target: {
+          name: "telefono",
+          value: valor,
+        },
+      });
+    }}
+    inputMode="numeric"
+    pattern="[0-9]{10}"
+    minLength={10}
+    maxLength={10}
+    title="Ingresa un número de teléfono de exactamente 10 dígitos."
+    required
+  />
+</div>
+
 
               <div className="campo-formulario">
                 <label htmlFor="direccion">Dirección</label>
@@ -422,13 +450,7 @@ function PersonasPage({ usuario, onCerrarSesion }) {
                         <td>{persona.telefono}</td>
                         <td>
                           <div className="acciones-tabla">
-                            <button
-                              type="button"
-                              className="boton-secundario"
-                              onClick={() => consultarDetalle(persona.id_persona)}
-                            >
-                              Ver detalle
-                            </button>
+                            
                             <button
                               type="button"
                               className="boton-secundario"

@@ -9,6 +9,7 @@ import '../styles/Layout.css';
 const API_URL = '';
 
 const FORMULARIO_INICIAL = {
+  nombre:'',
   username: '',
   password: '',
   rol: 'Operador',
@@ -16,6 +17,7 @@ const FORMULARIO_INICIAL = {
 
 const EDICION_INICIAL = {
   id_user: null,
+  unombre:'',
   username: '',
   rol: 'Operador',
   estado: 1,
@@ -155,6 +157,7 @@ function UsersPage({ usuario, onCerrarSesion }) {
 
     setEdicion({
       id_user: usuarioLista.id_user,
+      nombre: usuarioLista.nombre || '',
       username: usuarioLista.username,
       rol: usuarioLista.rol,
       estado: Number(usuarioLista.estado) === 1 ? 1 : 0,
@@ -195,6 +198,7 @@ function UsersPage({ usuario, onCerrarSesion }) {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
+            nombre: edicion.nombre,
             username: edicion.username,
             rol: edicion.rol,
             estado: Number(edicion.estado),
@@ -281,8 +285,25 @@ function UsersPage({ usuario, onCerrarSesion }) {
 
             <form onSubmit={registrarUsuario}>
               <div className="campo-formulario">
+  <label htmlFor="nuevo-nombre">
+    Nombre completo
+  </label>
+
+  <input
+    id="nuevo-nombre"
+    name="nombre"
+    type="text"
+    value={formulario.nombre}
+    onChange={cambiarCampoRegistro}
+    placeholder="Ej. Juan Pérez López"
+    maxLength={150}
+    autoComplete="name"
+    required
+  />
+</div>
+              <div className="campo-formulario">
                 <label htmlFor="nuevo-username">
-                  Nombre de usuario
+                  Usuario
                 </label>
 
                 <input
@@ -414,21 +435,25 @@ function UsersPage({ usuario, onCerrarSesion }) {
               <div className="contenedor-tabla-usuarios">
                 <table className="tabla-usuarios">
                   <thead>
-                    <tr>
-                      <th>ID</th>
-                      <th>Usuario</th>
-                      <th>Rol</th>
-                      <th>Estado</th>
-                      <th>Fecha de creación</th>
-                      <th>Acciones</th>
-                    </tr>
-                  </thead>
+  <tr>
+    <th>ID</th>
+    <th>Nombre completo</th>
+    <th>Usuario</th>
+    <th>Rol</th>
+    <th>Estado</th>
+    <th>Fecha de creación</th>
+    <th>Acciones</th>
+  </tr>
+</thead>
+                 
 
                   <tbody>
                     {usuarios.map((usuarioLista) => (
                       <tr key={usuarioLista.id_user}>
                         <td>{usuarioLista.id_user}</td>
 
+                        <td>{usuarioLista.nombre}</td>
+                       
                         <td>{usuarioLista.username}</td>
 
                         <td>{usuarioLista.rol}</td>
@@ -493,8 +518,25 @@ function UsersPage({ usuario, onCerrarSesion }) {
 
               <form onSubmit={guardarEdicion}>
                 <div className="campo-formulario">
+  <label htmlFor="editar-nombre">
+    Nombre completo
+  </label>
+
+  <input
+    id="editar-nombre"
+    name="nombre"
+    type="text"
+    value={edicion.nombre}
+    onChange={cambiarCampoEdicion}
+    placeholder="Ej. Juan Pérez López"
+    maxLength={150}
+    autoComplete="name"
+    required
+  />
+</div>
+                <div className="campo-formulario">
                   <label htmlFor="editar-username">
-                    Nombre de usuario
+                    Usuario
                   </label>
 
                   <input

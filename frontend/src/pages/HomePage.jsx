@@ -39,12 +39,6 @@ function HomePage({ usuario, onCerrarSesion }) {
               <span className="estado-modulo">Módulo en preparación</span>
             </article>
 
-            <article className="tarjeta-resumen">
-              <span className="icono-resumen">▥</span>
-              <h3>Reportes</h3>
-              <p>Consulta futura de información y estadísticas.</p>
-              <span className="estado-modulo">Módulo en preparación</span>
-            </article>
           </section>
 
           {usuario?.rol === 'Administrador' && (

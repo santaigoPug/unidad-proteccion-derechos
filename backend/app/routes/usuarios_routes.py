@@ -11,23 +11,23 @@ usuarios_bp = Blueprint("usuarios", __name__)
 def crear_usuario():
 
      datos = request.get_json(silent=True) or {}
-
+     nombre =datos.get("nombre")
      username = datos.get("username")
      password = datos.get("password")
      nombre_rol = datos.get("rol")
 
      if not all(
         isinstance(valor, str)
-        for valor in (username, password, nombre_rol)
+        for valor in (nombre, username, password, nombre_rol)
      ):
         return jsonify({
-            "message": "Debes proporcionar usuario, contraseña y rol."
+            "message": "Debes proporcionar nombre, usuario, contraseña y rol."
         }), 400
 
      username = username.strip()
      nombre_rol = nombre_rol.strip()
 
-     if not username or not password or not nombre_rol:
+     if not nombre or not username or not password or not nombre_rol:
         return jsonify({
             "message": "Todos los campos son obligatorios."
         }), 400
@@ -80,10 +80,10 @@ def crear_usuario():
 
          cursor.execute(
             """
-            INSERT INTO Usuarios (username, password, id_rol, estado)
-            VALUES (%s, %s, %s, TRUE)
+            INSERT INTO Usuarios (username, nombre, password, id_rol, estado)
+            VALUES (%s, %s, %s, %s, TRUE)
             """,
-            (username, password_hash, rol["id_rol"])
+            (username, nombre, password_hash, rol["id_rol"])
         )
 
          conexion.commit()
@@ -92,6 +92,7 @@ def crear_usuario():
             "message": "Usuario creado correctamente.",
             "usuario": {
                 "id_user": cursor.lastrowid,
+                "nombre": nombre,
                 "username": username,
                 "rol": nombre_rol,
             }
@@ -129,6 +130,7 @@ def listar_usuarios():
             cursor.execute("""
                 SELECT
                     u.id_user,
+                    u.nombre,
                     u.username,
                     u.estado,
                     DATE_FORMAT(u.f_creacion, '%Y-%m-%d %H:%i:%s') AS f_creacion,
@@ -158,14 +160,26 @@ def modificar_usuario(id_user):
 
         datos = request.get_json(silent=True) or {}
         username = datos.get("username")
+        nombre= datos.get("nombre")
         nombre_rol = datos.get("rol")
         estado = datos.get("estado")
 
-        if not isinstance(username, str) or not isinstance(nombre_rol, str):
-            return jsonify({"message": "Debes proporcionar usuario y rol."}), 400
+        if not all(
+           isinstance(valor, str)
+           for valor in (nombre, username, nombre_rol)
+        ):
+         return jsonify({
+          "message": "Debes proporcionar nombre, usuario y rol."
+         }), 400
 
+        nombre = nombre.strip()
         username = username.strip()
         nombre_rol = nombre_rol.strip()
+
+        if not nombre:
+          return jsonify({
+        "message": "El nombre es obligatorio."
+    }), 400
 
         if not username or len(username) > 100:
             return jsonify({"message": "El usuario es obligatorio y no debe superar 100 caracteres."}), 400
@@ -225,12 +239,15 @@ def modificar_usuario(id_user):
                 return jsonify({"message": "El rol seleccionado no existe."}), 400
 
             cursor.execute(
-                """
-                UPDATE Usuarios
-                SET username = %s, id_rol = %s, estado = %s
-                WHERE id_user = %s
-                """,
-                (username, rol["id_rol"], estado, id_user)
+    """
+    UPDATE Usuarios
+    SET nombre = %s,
+        username = %s,
+        id_rol = %s,
+        estado = %s
+    WHERE id_user = %s
+    """,
+    (nombre, username, rol["id_rol"], estado, id_user)
             )
 
             conexion.commit()
@@ -239,6 +256,7 @@ def modificar_usuario(id_user):
                 "message": "Usuario actualizado correctamente.",
                 "usuario": {
                     "id_user": id_user,
+                    "nombre": nombre,
                     "username": username,
                     "rol": nombre_rol,
                     "estado": estado

@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS roles (
 -- 2. Usuarios
 CREATE TABLE IF NOT EXISTS usuarios (
   id_user INT(11) NOT NULL AUTO_INCREMENT,
+  nombre VARCHAR(100) NOT NULL,
   username VARCHAR(100) NOT NULL,
   password VARCHAR(255) NOT NULL COMMENT 'Guardar únicamente hash seguro de contraseña',
   id_rol INT(11) NOT NULL,

@@ -573,42 +573,7 @@ async function registrarExpediente(evento) {
                 </form>
               </section>
 
-              <section className="panel-formulario">
-                <h2>Personas vinculadas</h2>
-                <p>
-                  Expediente: <strong>{expedienteActual.codigo_unico}</strong>
-                </p>
 
-                {cargandoVinculadas ? (
-                  <p>Cargando personas vinculadas...</p>
-                ) : personasVinculadas.length === 0 ? (
-                  <p>Este expediente todavía no tiene personas vinculadas.</p>
-                ) : (
-                  <div className="tabla-contenedor">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>Nombre completo</th>
-                          <th>Fecha de nacimiento</th>
-                          <th>Municipio</th>
-                          <th>Rol en el expediente</th>
-                        </tr>
-                      </thead>
-
-                      <tbody>
-                        {personasVinculadas.map((persona) => (
-                          <tr key={persona.id_persona}>
-                            <td>{persona.nombre_completo}</td>
-                            <td>{persona.f_nacimiento || 'No disponible'}</td>
-                            <td>{persona.nombre_municipio || 'No disponible'}</td>
-                            <td>{persona.rol_en_caso}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-              </section>
               
 <section className="panel-formulario">
   <h2>Historial de movimientos</h2>

@@ -54,10 +54,10 @@
 
 .boton-secundario {
   padding: 10px 14px;
-  border: 1px solid #ffffff;
+  border: 1px solid #6b6164;
   border-radius: 6px;
   background: transparent;
-  color: #ffffff;
+  color: #6b6164;
   cursor: pointer;
 }
 
@@ -276,7 +276,6 @@
 }
 .panel-formulario {
   width: 100%;
-  max-width: 720px;
   padding: 28px;
   background: #ffffff;
   border: 1px solid #e8e0e3;
@@ -563,3 +562,54 @@
     padding: 10px 9px;
   }
 }
+
+/* Tablas adaptables a pantallas pequeñas */
+.tabla-contenedor,
+.contenedor-tabla-usuarios {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabla-contenedor table,
+.contenedor-tabla-usuarios table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-contenedor th,
+.tabla-contenedor td {
+  padding: 12px;
+  border-bottom: 1px solid #eee6e9;
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla-contenedor th {
+  background: #f7f2f4;
+  color: #691c32;
+  font-weight: bold;
+}
+
+.tabla-contenedor tbody tr:hover {
+  background: #faf7f8;
+}
+
+@media (max-width: 650px) {
+  .tabla-contenedor,
+  .contenedor-tabla-usuarios {
+    font-size: 12px;
+  }
+
+  .tabla-contenedor th,
+  .tabla-contenedor td {
+    padding: 9px;
+  }
+
+  .contenido-principal {
+    width: 100%;
+    min-width: 0;
+  }
+}
+ 
