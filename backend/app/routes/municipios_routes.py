@@ -7,7 +7,7 @@ from app.services.municipios_service import listar_municipios
 municipios_bp = Blueprint("municipios", __name__)
 
 
-@municipios_bp.route("api/municipios", methods=["GET"])
+@municipios_bp.route("/api/municipios", methods=["GET"])
 @login_required
 def obtener_municipios_route():
     try:
