@@ -16,11 +16,14 @@ def listar_expedientes():
     try:
         expedientes = service.listar_expedientes()
 
-        # Convertir las fechas para que jsonify pueda serializarlas.
         for expediente in expedientes:
             fecha = expediente.get("fecha_apertura")
-            if fecha:
-                expediente["fecha_apertura"] = fecha.isoformat(sep=" ")
+            if fecha is not None:
+                expediente["fecha_apertura"] = (
+                    fecha.isoformat(sep=" ")
+                    if hasattr(fecha, "isoformat")
+                    else str(fecha)
+                )
 
         return jsonify({
             "expedientes": expedientes,
@@ -28,14 +31,10 @@ def listar_expedientes():
         }), 200
 
     except Exception:
-        current_app.logger.exception(
-            "Error al consultar expedientes."
-        )
+        current_app.logger.exception("Error al consultar expedientes.")
         return jsonify({
             "message": "No fue posible consultar los expedientes."
         }), 500
-
-
 @expedientes_bp.route(
     "/api/expedientes/<int:id_expediente>",
     methods=["GET"],
