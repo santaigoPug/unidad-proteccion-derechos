@@ -41,8 +41,8 @@ def login():
                 u.password,
                 u.estado,
                 r.nombre_rol
-            FROM usuarios AS u
-            INNER JOIN roles AS r
+            FROM Usuarios AS u
+            INNER JOIN Roles AS r
                 ON r.id_rol = u.id_rol
             WHERE u.username = %s
             LIMIT 1
