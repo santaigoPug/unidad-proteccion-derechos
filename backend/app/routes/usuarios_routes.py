@@ -80,7 +80,7 @@ def crear_usuario():
 
          cursor.execute(
             """
-            INSERT INTO usuarios (username, nombre, password, id_rol, estado)
+            INSERT INTO Usuarios (username, nombre, password, id_rol, estado)
             VALUES (%s, %s, %s, %s, TRUE)
             """,
             (username, nombre, password_hash, rol["id_rol"])
@@ -135,8 +135,8 @@ def listar_usuarios():
                     u.estado,
                     DATE_FORMAT(u.f_creacion, '%Y-%m-%d %H:%i:%s') AS f_creacion,
                     r.nombre_rol AS rol
-                FROM usuarios AS u
-                INNER JOIN roles AS r ON r.id_rol = u.id_rol
+                FROM Usuarios AS u
+                INNER JOIN Roles AS r ON r.id_rol = u.id_rol
                 ORDER BY u.id_user DESC
             """)
 
@@ -207,7 +207,7 @@ def modificar_usuario(id_user):
             cursor = conexion.cursor(dictionary=True)
 
             cursor.execute(
-                "SELECT id_user FROM usuarios WHERE id_user = %s",
+                "SELECT id_user FROM Usuarios WHERE id_user = %s",
                 (id_user,)
             )
             usuario_existente = cursor.fetchone()
@@ -218,7 +218,7 @@ def modificar_usuario(id_user):
             cursor.execute(
                 """
                 SELECT id_user
-                FROM usuarios
+                FROM Usuarios
                 WHERE username = %s AND id_user <> %s
                 """,
                 (username, id_user)
@@ -230,7 +230,7 @@ def modificar_usuario(id_user):
                 }), 409
 
             cursor.execute(
-                "SELECT id_rol FROM roles WHERE nombre_rol = %s",
+                "SELECT id_rol FROM Roles WHERE nombre_rol = %s",
                 (nombre_rol,)
             )
             rol = cursor.fetchone()
@@ -240,7 +240,7 @@ def modificar_usuario(id_user):
 
             cursor.execute(
     """
-    UPDATE usuarios
+    UPDATE Usuarios
     SET nombre = %s,
         username = %s,
         id_rol = %s,
