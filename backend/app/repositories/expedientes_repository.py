@@ -20,7 +20,7 @@ def listar_expedientes():
                 e.estado,
                 e.id_responsable,
                 u.username AS responsable
-            FROM expedientes AS e
+            FROM Expedientes AS e
             LEFT JOIN Usuarios AS u
                 ON u.id_user = e.id_responsable
             ORDER BY e.fecha_apertura DESC,
