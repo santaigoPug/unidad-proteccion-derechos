@@ -52,7 +52,7 @@ def obtener_expediente(id_expediente):
                 e.estado,
                 e.id_responsable,
                 u.username AS responsable
-            FROM expedientes AS e
+            FROM Expedientes AS e
             LEFT JOIN Usuarios AS u
                 ON u.id_user = e.id_responsable
             WHERE e.id_expediente = %s
@@ -105,7 +105,7 @@ def crear_expediente(
         codigo_unico = f"DIF-{anio}-{siguiente:04d}"
 
         cursor.execute("""
-            INSERT INTO expedientes (
+            INSERT INTO Expedientes (
                 codigo_unico,
                 motivo_atencion,
                 descripcion,
@@ -145,7 +145,7 @@ def vincular_persona(id_expediente, id_persona, rol_en_caso):
     try:
         cursor.execute(
             """
-            INSERT INTO expediente_persona (
+            INSERT INTO Expediente_persona (
                 id_expediente,
                 id_persona,
                 rol_en_caso
@@ -174,7 +174,7 @@ def listar_personas_de_expediente(id_expediente):
         cursor.execute(
             """
             SELECT id_persona, rol_en_caso
-            FROM expediente_persona
+            FROM Expediente_persona
             WHERE id_expediente = %s
             ORDER BY id_persona
             """,
@@ -204,7 +204,7 @@ def cambiar_estado_expediente(
         cursor.execute(
             """
             SELECT estado
-            FROM expedientes
+            FROM Expedientes
             WHERE id_expediente = %s
             FOR UPDATE
             """,
@@ -227,7 +227,7 @@ def cambiar_estado_expediente(
         # Registrar el historial.
         cursor.execute(
             """
-            INSERT INTO seguimiento (
+            INSERT INTO Seguimiento (
                 id_expediente,
                 id_usuario,
                 descripcion,
@@ -248,7 +248,7 @@ def cambiar_estado_expediente(
         # Actualizar el estado del expediente.
         cursor.execute(
             """
-            UPDATE expedientes
+            UPDATE Expedientes
             SET estado = %s
             WHERE id_expediente = %s
             """,
@@ -291,8 +291,8 @@ def listar_historial_expediente(id_expediente):
                 s.estado_nuevo,
                 s.id_usuario,
                 u.username AS autor
-            FROM seguimiento AS s
-            INNER JOIN usuarios AS u
+            FROM Seguimiento AS s
+            INNER JOIN Usuarios AS u
                 ON u.id_user = s.id_usuario
             WHERE s.id_expediente = %s
             ORDER BY s.fecha DESC, s.id_seguimiento DESC
