@@ -17,8 +17,8 @@ def listar_personas():
                 p.datos_cifrados,
                 p.hash_identidad,
                 m.nombre_municipio
-            FROM personas AS p
-            LEFT JOIN municipios AS m
+            FROM Personas AS p
+            LEFT JOIN Municipios AS m
                 ON m.id_municipio = p.id_municipio
             ORDER BY p.id_persona DESC
             """
@@ -49,8 +49,8 @@ def obtener_persona(id_persona):
                 p.datos_cifrados,
                 p.hash_identidad,
                 m.nombre_municipio
-            FROM personas AS p
-            LEFT JOIN municipios AS m
+            FROM Personas AS p
+            LEFT JOIN Municipios AS m
                 ON m.id_municipio = p.id_municipio
             WHERE p.id_persona = %s
             LIMIT 1
@@ -76,7 +76,7 @@ def obtener_por_hash(hash_identidad, excluir_id=None):
 
         consulta = """
             SELECT id_persona
-            FROM personas
+            FROM Personas
             WHERE hash_identidad = %s
         """
         parametros = [hash_identidad]
@@ -108,7 +108,7 @@ def municipio_existe(id_municipio):
         cursor.execute(
             """
             SELECT id_municipio
-            FROM municipios
+            FROM Municipios
             WHERE id_municipio = %s
             LIMIT 1
             """,
@@ -138,7 +138,7 @@ def crear_persona(
 
         cursor.execute(
             """
-            INSERT INTO personas (
+            INSERT INTO Personas (
                 f_nacimiento,
                 id_municipio,
                 datos_cifrados,
@@ -184,7 +184,7 @@ def actualizar_persona(
 
         cursor.execute(
             """
-            UPDATE personas
+            UPDATE Personas
             SET
                 f_nacimiento = %s,
                 id_municipio = %s,
