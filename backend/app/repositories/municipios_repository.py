@@ -15,7 +15,7 @@ def obtener_municipios():
                 id_municipio,
                 nombre_municipio,
                 departamento_estado
-            FROM Municipios
+            FROM municipios
             ORDER BY nombre_municipio ASC
         """
 

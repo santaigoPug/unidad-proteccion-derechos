@@ -16,13 +16,10 @@ def create_app():
 
     CORS(
         app,
-        resources={
-            r"/api/*": {
-                "origins": [
-                    "http://localhost:5173",
-                ]
-            }
-        },
+        resources={r"/api/*": {"origins": [
+            "http://localhost:5173",
+            app.config["FRONTEND_URL"],
+        ]}},
         supports_credentials=True,
     )
 
