@@ -55,7 +55,7 @@ def crear_usuario():
          cursor = conexion.cursor(dictionary=True)
 
          cursor.execute(
-            "SELECT id_user FROM usuarios WHERE username = %s",
+            "SELECT id_user FROM Usuarios WHERE username = %s",
             (username,)
         )
 
@@ -65,7 +65,7 @@ def crear_usuario():
             }), 409
 
          cursor.execute(
-            "SELECT id_rol FROM roles WHERE nombre_rol = %s",
+            "SELECT id_rol FROM Roles WHERE nombre_rol = %s",
             (nombre_rol,)
          )
 
